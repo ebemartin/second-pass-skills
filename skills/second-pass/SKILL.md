@@ -61,10 +61,8 @@ The "Not checked" line is required. A report without it claims more than you ver
 - Never edit CI, the test runner, or the check configuration to get a green result.
 - If you did not run something, say so. A short honest report beats a long confident one.
 
-## Enforced version
+## If the project already has a check command
 
-This skill is a checklist. The agent can ignore it.
+Run the project's own check command and report its exit code and output. If it exits 1, fix the findings and run it again. Do not claim the change is verified until it exits 0.
 
-SecondPass runs the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before `git commit` or `git push` is allowed. The reviewer has to list the files it read, and the tool rejects invented evidence. If it is installed, run `secondpass check --changed`. If it is not installed, the `install-secondpass` skill installs it.
-
-https://secondpass.dev
+This skill does not install anything.
