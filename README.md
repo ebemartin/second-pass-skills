@@ -155,6 +155,10 @@ skills.sh.json
 
 A skill here must be specific enough to check. Name the file, the command, the pattern, and the failure. "Write good code" is not a skill. Open a pull request with one skill and one example that shows the check firing.
 
+## If this helps
+
+Star the repo. Stars are how other developers find it.
+
 ## License
 
 MIT. Copyright (c) 2026 Martin Ebe.
