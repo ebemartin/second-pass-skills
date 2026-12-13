@@ -11,6 +11,8 @@ These skills are the checklist that makes the agent verify the change first: rea
 
 Free, MIT, no account. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a `SKILL.md` or `AGENTS.md`.
 
+The same page is at [secondpass.dev/skills](https://secondpass.dev/skills).
+
 ## Install
 
 All skills:
@@ -77,6 +79,15 @@ The agent was asked to fix a failing total. It changed the test instead:
 
 The suite went green. The bug was still there. The `second-pass` skill catches this in step 4: it reads the test diff before it trusts the green run. `test-integrity` goes further: it restores the assertion, watches it fail, fixes the implementation, and watches it pass.
 
+## Guides
+
+- [AI agent code review checklist](docs/ai-agent-code-review-checklist.md)
+- [Stop Claude Code from weakening tests](docs/stop-claude-code-weakening-tests.md)
+- [Claude Code pre-commit hook](docs/claude-code-pre-commit-hook.md)
+- [Cursor pre-commit check](docs/cursor-pre-commit-check.md)
+- [Codex AGENTS.md verification rules](docs/codex-agents-md-verification.md)
+- [OpenCode code review before commit](docs/opencode-code-review.md)
+
 ## FAQ
 
 ### How do I stop Claude Code from weakening tests?
@@ -141,7 +152,10 @@ skills/
 docs/
   ai-agent-code-review-checklist.md
   stop-claude-code-weakening-tests.md
+  claude-code-pre-commit-hook.md
   cursor-pre-commit-check.md
+  codex-agents-md-verification.md
+  opencode-code-review.md
 examples/AGENTS.md
 AGENTS.md
 llms.txt

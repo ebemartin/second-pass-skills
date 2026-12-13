@@ -40,7 +40,10 @@ Then tell the agent: "Use the install-secondpass skill."
 
 - [AI agent code review checklist](docs/ai-agent-code-review-checklist.md)
 - [Stop Claude Code from weakening tests](docs/stop-claude-code-weakening-tests.md)
+- [Claude Code pre-commit hook](docs/claude-code-pre-commit-hook.md)
 - [Cursor pre-commit check](docs/cursor-pre-commit-check.md)
+- [Codex AGENTS.md verification rules](docs/codex-agents-md-verification.md)
+- [OpenCode code review before commit](docs/opencode-code-review.md)
 
 ## Enforced version
 
