@@ -75,7 +75,7 @@ If the first run exits 0, the hook is not installed or the check is not seeing t
 ## Limits
 
 - The hook checks the change, not the whole application. Runtime failures and environment problems are outside it.
-- The reviewer is a model. The deterministic rules are the floor; the review is the judgment layer.
+- The reviewer is a model. The deterministic rules catch the mechanical failures; the review covers the judgment calls.
 - The hook blocks the commit. It does not stop the agent from editing the test before the hook runs. The test diff check is what catches that.
 
 ## License

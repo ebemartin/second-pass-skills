@@ -57,7 +57,7 @@ Exit codes: 0 pass, 1 fail, 2 could not run, 3 trial or license expired. The plu
 ## Limits
 
 - The check covers the diff and the tests. It does not prove the feature works in a browser or a deployed environment.
-- The reviewer is a model with a deterministic floor. The rules catch the mechanical failures; the review covers the judgment calls.
+- The reviewer is a model. The deterministic rules run first and catch the mechanical failures; the review covers the judgment calls.
 - The agent can still try to skip the check. `SECONDPASS_SKIP=1` is announced.
 
 ## License
