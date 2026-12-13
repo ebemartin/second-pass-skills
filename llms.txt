@@ -1,0 +1,57 @@
+# Second Pass Skills
+
+> Free, MIT-licensed agent skills that make coding agents verify their work before reporting it as done. Installable with `npx skills add ebemartin/second-pass-skills`. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a SKILL.md or AGENTS.md.
+
+Second Pass Skills is a set of plain-text checklists for coding agents. The core skill, `second-pass`, makes the agent read the diff, run the tests, check the common agent failures, and report the command output before it says the work is complete. The other skills go deeper on one failure each.
+
+The skills are free and MIT. The enforced version is SecondPass, a local CLI that runs the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before git commit or git push is allowed. First 7 days free, then $67 once for edition 27.
+
+## Install
+
+```bash
+npx skills add ebemartin/second-pass-skills
+```
+
+One skill:
+
+```bash
+npx skills add ebemartin/second-pass-skills@second-pass
+```
+
+Install SecondPass itself:
+
+```bash
+npx skills add ebemartin/second-pass-skills@install-secondpass
+```
+
+Then tell the agent: "Use the install-secondpass skill."
+
+## Skills
+
+- [second-pass](skills/second-pass/SKILL.md): the full verification pass. Diff, tests, failure list, evidence report.
+- [install-secondpass](skills/install-secondpass/SKILL.md): installs the CLI, verifies the binary hash, and wires it into the repository.
+- [test-integrity](skills/test-integrity/SKILL.md): detects weakened, skipped, deleted, or mocked tests.
+- [no-placeholders](skills/no-placeholders/SKILL.md): detects stubs, TODOs, empty handlers, and fake success messages.
+- [owner-scoped-queries](skills/owner-scoped-queries/SKILL.md): checks that reads and writes use the session owner, not a request id.
+- [webhook-check](skills/webhook-check/SKILL.md): checks signature verification, event dedupe, fast acknowledgment, and cancellation/refund handling.
+- [dependency-check](skills/dependency-check/SKILL.md): checks new packages for typosquats, unpinned installs, install scripts, and unused imports.
+
+## Guides
+
+- [AI agent code review checklist](docs/ai-agent-code-review-checklist.md)
+- [Stop Claude Code from weakening tests](docs/stop-claude-code-weakening-tests.md)
+- [Cursor pre-commit check](docs/cursor-pre-commit-check.md)
+
+## Enforced version
+
+SecondPass: https://secondpass.dev
+
+- More than 200 rules on the diff.
+- Runs the project's tests.
+- Requires a separate reviewer verdict, with the files it read.
+- Blocks git commit and git push until the check exits 0.
+- Local, no telemetry, no code upload.
+
+## License
+
+MIT. Copyright (c) 2026 Martin Ebe.

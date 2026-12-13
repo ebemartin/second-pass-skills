@@ -1,0 +1,40 @@
+{
+  "name": "second-pass-skills",
+  "version": "1.0.0",
+  "description": "Free agent skills that make coding agents verify their work before they say it is done. Works with Claude Code, Cursor, Codex, OpenCode, and more.",
+  "license": "MIT",
+  "author": "Martin Ebe",
+  "homepage": "https://github.com/ebemartin/second-pass-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ebemartin/second-pass-skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "ai-coding",
+    "claude-code",
+    "cursor",
+    "codex",
+    "opencode",
+    "windsurf",
+    "cline",
+    "copilot",
+    "code-review",
+    "pre-commit",
+    "testing",
+    "vibe-coding",
+    "secondpass"
+  ],
+  "files": [
+    "skills",
+    "docs",
+    "skills.sh.json",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

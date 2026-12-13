@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Setup",
+      "description": "Install the skills and the enforced version.",
+      "skills": ["install-secondpass"]
+    },
+    {
+      "title": "Verification",
+      "description": "The pass an agent runs before it reports a change as done.",
+      "skills": ["second-pass", "test-integrity", "no-placeholders"]
+    },
+    {
+      "title": "Security",
+      "description": "The failures that expose another user's data or run unverified code.",
+      "skills": ["owner-scoped-queries", "webhook-check", "dependency-check"]
+    }
+  ]
+}
