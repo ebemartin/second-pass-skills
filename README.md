@@ -27,13 +27,7 @@ One skill:
 npx skills add ebemartin/second-pass-skills@second-pass
 ```
 
-Install SecondPass itself, the enforced version of the pass:
-
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
-
-Then tell your agent: "Use the install-secondpass skill." It runs the official installer, verifies the binary hash, and wires SecondPass into the repository. The first 7 days are free.
+Install SecondPass itself, the enforced version of the pass: see [docs/install-secondpass.md](docs/install-secondpass.md) or [secondpass.dev](https://secondpass.dev). The first 7 days are free.
 
 Manual install: copy `skills/second-pass/` into `.claude/skills/` for Claude Code, or paste its contents into `AGENTS.md` for Codex, OpenCode, and any agent that reads it. Cursor reads the same text from its rules file.
 
@@ -42,7 +36,6 @@ Manual install: copy `skills/second-pass/` into `.claude/skills/` for Claude Cod
 | Skill | What it catches |
 |---|---|
 | `second-pass` | The whole pass: diff, tests, evidence, scope. Start here. |
-| `install-secondpass` | Installs the enforced version and wires it into the repo. |
 | `test-integrity` | Tests weakened, skipped, deleted, or mocked until they pass. |
 | `no-placeholders` | Stubs, TODOs, fake success messages, handlers that do nothing. |
 | `owner-scoped-queries` | Queries that trust an id from the request instead of the session. |
@@ -100,11 +93,7 @@ npx skills add ebemartin/second-pass-skills@test-integrity
 
 ### How do I make Cursor check its work before commit?
 
-Install the `second-pass` skill and the `install-secondpass` skill. SecondPass adds pre-commit and pre-push hooks to the repository, so the commit is blocked until the diff passes the rule pack, the tests, and the reviewer verdict.
-
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
+Install the `second-pass` skill, then install SecondPass from [secondpass.dev](https://secondpass.dev). SecondPass adds pre-commit and pre-push hooks to the repository, so the commit is blocked until the diff passes the rule pack, the tests, and the reviewer verdict.
 
 ### Does this work with Codex, OpenCode, Windsurf, Cline, Copilot, and Antigravity?
 
@@ -143,7 +132,6 @@ Use these skills with any agent. Use SecondPass when you want the commit blocked
 ```
 skills/
   second-pass/SKILL.md
-  install-secondpass/SKILL.md
   test-integrity/SKILL.md
   no-placeholders/SKILL.md
   owner-scoped-queries/SKILL.md
@@ -156,6 +144,7 @@ docs/
   cursor-pre-commit-check.md
   codex-agents-md-verification.md
   opencode-code-review.md
+  install-secondpass.md
 examples/AGENTS.md
 AGENTS.md
 llms.txt

@@ -51,11 +51,7 @@ A skill is advice. The commit still goes through if the agent ignores it.
 
 [SecondPass](https://secondpass.dev) adds pre-commit and pre-push hooks to the repository. `secondpass check --changed` runs the rule pack on the diff, runs the tests, and requires a separate reviewer's verdict. A failing check or a violation verdict blocks the commit. The test-integrity rule is part of the check.
 
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
-
-Then tell the agent: "Use the install-secondpass skill." The first 7 days are free.
+Install SecondPass from https://secondpass.dev, or follow [install-secondpass.md](install-secondpass.md). The first 7 days are free.
 
 ## The red-green check
 

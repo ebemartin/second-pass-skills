@@ -40,11 +40,7 @@ The skill is the same rules with the commands and the report format. Codex reads
 
 An instruction in `AGENTS.md` is text the agent can ignore. [SecondPass](https://secondpass.dev) adds pre-commit and pre-push hooks to the repository:
 
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
-
-Then tell Codex: "Use the install-secondpass skill." The skill installs the CLI, verifies the binary hash, and runs `secondpass install .`.
+Install SecondPass from https://secondpass.dev, or follow [install-secondpass.md](install-secondpass.md). The installer verifies the binary hash and runs `secondpass install .`.
 
 `secondpass check --changed` runs the rule pack on the diff, runs the tests, and requires a reviewer verdict. The git hooks block the commit until the check exits 0.
 

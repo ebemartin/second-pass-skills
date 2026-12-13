@@ -29,11 +29,7 @@ Cursor can ignore a rule. A git hook is harder to ignore.
 
 [SecondPass](https://secondpass.dev) installs pre-commit and pre-push hooks into the repository:
 
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
-
-Then tell Cursor: "Use the install-secondpass skill." It runs the official installer, verifies the binary hash, and runs `secondpass install .`, which adds the Cursor instruction file and the git hooks.
+Install SecondPass from https://secondpass.dev, or follow [install-secondpass.md](install-secondpass.md). The installer verifies the binary hash and runs `secondpass install .`, which adds the Cursor instruction file and the git hooks.
 
 The hook runs `secondpass check --changed` before the commit. The check exits 0 when the diff passes, 1 when it fails, 2 when it could not run, and 3 when the trial or license has expired. A non-zero exit blocks the commit.
 

@@ -22,11 +22,7 @@ The skill installs into `.agents/skills/` and the OpenCode skill directory. It g
 
 [SecondPass](https://secondpass.dev) installs an OpenCode plugin and the git hooks:
 
-```bash
-npx skills add ebemartin/second-pass-skills@install-secondpass
-```
-
-Then tell OpenCode: "Use the install-secondpass skill." The skill runs the official installer, verifies the binary hash, and runs `secondpass install .` in the repository.
+Install SecondPass from https://secondpass.dev, or follow [install-secondpass.md](install-secondpass.md). The installer verifies the binary hash and runs `secondpass install .` in the repository.
 
 The install adds:
 

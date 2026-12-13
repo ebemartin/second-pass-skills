@@ -3,11 +3,6 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Setup",
-      "description": "Install the skills and the enforced version.",
-      "skills": ["install-secondpass"]
-    },
-    {
       "title": "Verification",
       "description": "The pass an agent runs before it reports a change as done.",
       "skills": ["second-pass", "test-integrity", "no-placeholders"]
