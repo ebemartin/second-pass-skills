@@ -1,6 +1,6 @@
 # Second Pass Skills
 
-[![skills.sh](https://skills.sh/b/ebemartin/second-pass-skills)](https://skills.sh/ebemartin/second-pass-skills)
+[![skills.sh](https://skills.sh/b/ebemartin/second-pass-skills)](https://skills.sh/ebemartin/second-pass-skills/second-pass)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 
 **Skills that make coding agents check their work before they say it is done.**
@@ -32,13 +32,6 @@ npx skills add ebemartin/second-pass-skills@install-secondpass
 ```
 
 Then tell your agent: "Use the install-secondpass skill." It runs the official installer, verifies the binary hash, and wires SecondPass into the repository. The first 7 days are free.
-
-From npm:
-
-```bash
-npm install -D second-pass-skills
-npx skills sync
-```
 
 Manual install: copy `skills/second-pass/` into `.claude/skills/` for Claude Code, or paste its contents into `AGENTS.md` for Codex, OpenCode, and any agent that reads it. Cursor reads the same text from its rules file.
 
