@@ -2,7 +2,7 @@
 
 > Free, MIT-licensed agent skills that make coding agents verify their work before reporting it as done. Installable with `npx skills add ebemartin/second-pass-skills`. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a SKILL.md or AGENTS.md.
 
-Second Pass Skills is a set of six plain-text checklists for coding agents. The core skill, `second-pass`, makes the agent read the diff, run the tests, check the common agent failures, and report the command output before it says the work is complete. The other skills go deeper on one failure each.
+Second Pass Skills is a set of six plain-text checklists for coding agents. The core skill, `second-pass-check`, makes the agent read the diff, run the tests, check the common agent failures, and report the command output before it says the work is complete. The other skills go deeper on one failure each.
 
 The skills are free and MIT. The enforced version is SecondPass, a local CLI that runs the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before git commit or git push is allowed. First 7 days free, then $67 once for edition 27.
 
@@ -15,14 +15,14 @@ npx skills add ebemartin/second-pass-skills
 One skill:
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass
+npx skills add ebemartin/second-pass-skills@second-pass-check
 ```
 
 Install SecondPass itself: see https://secondpass.dev or [docs/install-secondpass.md](docs/install-secondpass.md).
 
 ## Skills
 
-- [second-pass](skills/second-pass/SKILL.md): the full verification pass. Diff, tests, failure list, evidence report.
+- [second-pass-check](skills/second-pass-check/SKILL.md): the full verification pass. Diff, tests, failure list, evidence report.
 - [test-integrity](skills/test-integrity/SKILL.md): detects weakened, skipped, deleted, or mocked tests.
 - [no-placeholders](skills/no-placeholders/SKILL.md): detects stubs, TODOs, empty handlers, and fake success messages.
 - [owner-scoped-queries](skills/owner-scoped-queries/SKILL.md): checks that reads and writes use the session owner, not a request id.

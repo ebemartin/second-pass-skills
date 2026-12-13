@@ -1,6 +1,6 @@
 # Second Pass Skills
 
-[![skills.sh](https://skills.sh/b/ebemartin/second-pass-skills)](https://skills.sh/ebemartin/second-pass-skills/second-pass)
+[![skills.sh](https://skills.sh/b/ebemartin/second-pass-skills)](https://skills.sh/ebemartin/second-pass-skills/second-pass-check)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 
 **Skills that make coding agents check their work before they say it is done.**
@@ -24,18 +24,18 @@ npx skills add ebemartin/second-pass-skills
 One skill:
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass
+npx skills add ebemartin/second-pass-skills@second-pass-check
 ```
 
 Install SecondPass itself, the enforced version of the pass: see [docs/install-secondpass.md](docs/install-secondpass.md) or [secondpass.dev](https://secondpass.dev). The first 7 days are free.
 
-Manual install: copy `skills/second-pass/` into `.claude/skills/` for Claude Code, or paste its contents into `AGENTS.md` for Codex, OpenCode, and any agent that reads it. Cursor reads the same text from its rules file.
+Manual install: copy `skills/second-pass-check/` into `.claude/skills/` for Claude Code, or paste its contents into `AGENTS.md` for Codex, OpenCode, and any agent that reads it. Cursor reads the same text from its rules file.
 
 ## The skills
 
 | Skill | What it catches |
 |---|---|
-| `second-pass` | The whole pass: diff, tests, evidence, scope. Start here. |
+| `second-pass-check` | The whole pass: diff, tests, evidence, scope. Start here. |
 | `test-integrity` | Tests weakened, skipped, deleted, or mocked until they pass. |
 | `no-placeholders` | Stubs, TODOs, fake success messages, handlers that do nothing. |
 | `owner-scoped-queries` | Queries that trust an id from the request instead of the session. |
@@ -46,7 +46,7 @@ Manual install: copy `skills/second-pass/` into `.claude/skills/` for Claude Cod
 
 Ask your agent:
 
-> Before you commit, run the second-pass skill. Read the diff, run the tests, and show me the command output.
+> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output.
 
 A report that ran the pass looks like this:
 
@@ -70,7 +70,7 @@ The agent was asked to fix a failing total. It changed the test instead:
 + expect(total([1, 2, 3])).toBeDefined();
 ```
 
-The suite went green. The bug was still there. The `second-pass` skill catches this in step 4: it reads the test diff before it trusts the green run. `test-integrity` goes further: it restores the assertion, watches it fail, fixes the implementation, and watches it pass.
+The suite went green. The bug was still there. The `second-pass-check` skill catches this in step 4: it reads the test diff before it trusts the green run. `test-integrity` goes further: it restores the assertion, watches it fail, fixes the implementation, and watches it pass.
 
 ## Guides
 
@@ -93,7 +93,7 @@ npx skills add ebemartin/second-pass-skills@test-integrity
 
 ### How do I make Cursor check its work before commit?
 
-Install the `second-pass` skill, then install SecondPass from [secondpass.dev](https://secondpass.dev). SecondPass adds pre-commit and pre-push hooks to the repository, so the commit is blocked until the diff passes the rule pack, the tests, and the reviewer verdict.
+Install the `second-pass-check` skill, then install SecondPass from [secondpass.dev](https://secondpass.dev). SecondPass adds pre-commit and pre-push hooks to the repository, so the commit is blocked until the diff passes the rule pack, the tests, and the reviewer verdict.
 
 ### Does this work with Codex, OpenCode, Windsurf, Cline, Copilot, and Antigravity?
 
@@ -131,7 +131,7 @@ Use these skills with any agent. Use SecondPass when you want the commit blocked
 
 ```
 skills/
-  second-pass/SKILL.md
+  second-pass-check/SKILL.md
   test-integrity/SKILL.md
   no-placeholders/SKILL.md
   owner-scoped-queries/SKILL.md

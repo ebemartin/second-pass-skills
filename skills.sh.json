@@ -5,7 +5,7 @@
     {
       "title": "Verification",
       "description": "The pass an agent runs before it reports a change as done.",
-      "skills": ["second-pass", "test-integrity", "no-placeholders"]
+      "skills": ["second-pass-check", "test-integrity", "no-placeholders"]
     },
     {
       "title": "Security",

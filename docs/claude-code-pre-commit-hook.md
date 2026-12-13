@@ -11,12 +11,12 @@ A rule in the context window helps. A hook is harder to ignore.
 ## Add the skill first
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass
+npx skills add ebemartin/second-pass-skills@second-pass-check
 ```
 
 Then tell Claude:
 
-> Before you commit, run the second-pass skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
+> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
 
 The skill gives Claude the procedure: read the diff, run the tests, check the failure list, report the evidence.
 

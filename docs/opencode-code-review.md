@@ -9,12 +9,12 @@ OpenCode can finish a change, run nothing, and report success. It can also make 
 ## Add the skill
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass
+npx skills add ebemartin/second-pass-skills@second-pass-check
 ```
 
 Then tell OpenCode:
 
-> Before you commit, run the second-pass skill. Read the diff, run the tests, and show me the command output.
+> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output.
 
 The skill installs into `.agents/skills/` and the OpenCode skill directory. It gives the agent the pass: read the diff, run the tests, check the failure list, report the evidence.
 

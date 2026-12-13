@@ -2,7 +2,7 @@
 
 This page is for a person installing SecondPass. The free skills in this repository do not install anything.
 
-SecondPass is the enforced version of the `second-pass` skill: a local CLI that checks the diff, runs the tests, and requires a reviewer verdict before `git commit` or `git push` is allowed.
+SecondPass is the enforced version of the `second-pass-check` skill: a local CLI that checks the diff, runs the tests, and requires a reviewer verdict before `git commit` or `git push` is allowed.
 
 ## macOS and Linux
 
@@ -64,4 +64,4 @@ The launch link takes 30% off for the first 50 buyers: https://buy.polar.sh/pola
 
 ## If you only want the free checklist
 
-Do not install anything. Use the [`second-pass` skill](../skills/second-pass/SKILL.md), which is the same pass as a written checklist.
+Do not install anything. Use the [`second-pass-check` skill](../skills/second-pass-check/SKILL.md), which is the same pass as a written checklist.

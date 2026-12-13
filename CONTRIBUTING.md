@@ -28,7 +28,7 @@ A skill here must be specific enough to check.
 
 ## Before you open the pull request
 
-Run the `second-pass` skill on your own diff. Read the diff, run the tests, and include the command output in the pull request.
+Run the `second-pass-check` skill on your own diff. Read the diff, run the tests, and include the command output in the pull request.
 
 ## License
 

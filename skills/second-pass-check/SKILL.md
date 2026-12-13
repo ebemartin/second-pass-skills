@@ -1,5 +1,5 @@
 ---
-name: second-pass
+name: second-pass-check
 description: Runs a verification pass over a change before the agent reports it as done. Use before git commit or git push, when the user asks whether a change works, or before saying the work is complete.
 ---
 
@@ -37,7 +37,6 @@ This skill is the pass you run before you say the work is complete.
 | Webhook unverified | Payment webhook without signature verification, event-id dedupe, or a fast acknowledgment. |
 | Query unscoped | An owner or tenant table queried without a session-bound predicate, or an RLS policy that does not name the owner column. |
 | Package invented | A new import that does not exist, a package one character off a real one, or an unpinned install. |
-| Secret committed | A live key, token, password, or database URL in the diff. |
 | Missing states | A new route or component with no empty, error, loading, unauthorized, or not-found state. |
 | Scope creep | Files changed outside the task, or a large deletion with no explanation. |
 

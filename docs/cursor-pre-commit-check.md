@@ -14,14 +14,14 @@ Cursor can write a change and review it in the same session. That review is usef
 ## Add the skill to Cursor
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass
+npx skills add ebemartin/second-pass-skills@second-pass-check
 ```
 
-The install command detects Cursor and links the skill into the project. The skill text is also in `skills/second-pass/SKILL.md` if you want to paste it into a Cursor rule.
+The install command detects Cursor and links the skill into the project. The skill text is also in `skills/second-pass-check/SKILL.md` if you want to paste it into a Cursor rule.
 
 Tell Cursor:
 
-> Before you commit, run the second-pass skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
+> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
 
 ## Add the git hook
 
