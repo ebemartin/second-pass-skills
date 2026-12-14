@@ -31,7 +31,7 @@ The full checklist is in [AI agent code review checklist](ai-agent-code-review-c
 ## Add the skill
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass-check
+npx skills add ebemartin/secondpass-skills@secondpass-check
 ```
 
 The skill is the same rules with the commands and the report format. Codex reads `AGENTS.md`; the skill installs into the agent directories the skills CLI supports.

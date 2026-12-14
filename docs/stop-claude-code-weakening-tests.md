@@ -36,7 +36,7 @@ The test is the specification. When it fails, the code is wrong until proven oth
 ## Install the skill
 
 ```bash
-npx skills add ebemartin/second-pass-skills@test-integrity
+npx skills add ebemartin/secondpass-skills@test-integrity
 ```
 
 Then tell Claude:
@@ -72,6 +72,10 @@ If the test passes on the old code, it does not cover the bug. A green suite is 
 - [ ] The new test fails on the old code.
 - [ ] The test passes after the fix.
 - [ ] The agent reported the command and the output.
+
+---
+
+**Next:** [The install](claude-code-pre-commit-hook.md) - put the check in front of the commit.
 
 ## License
 

@@ -14,14 +14,14 @@ Cursor can write a change and review it in the same session. That review is usef
 ## Add the skill to Cursor
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass-check
+npx skills add ebemartin/secondpass-skills@secondpass-check
 ```
 
-The install command detects Cursor and links the skill into the project. The skill text is also in `skills/second-pass-check/SKILL.md` if you want to paste it into a Cursor rule.
+The install command detects Cursor and links the skill into the project. The skill text is also in `skills/secondpass-check/SKILL.md` if you want to paste it into a Cursor rule.
 
 Tell Cursor:
 
-> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
+> Before you commit, run the secondpass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
 
 ## Add the git hook
 
@@ -62,6 +62,10 @@ It should exit 1 and name the test-integrity finding. Restore the test and run i
 ## Why a hook instead of a rule
 
 A rule is text in the context window. The agent can decide it does not apply. A hook runs the same command every time, and the commit fails when the command fails. Use the rule to make the agent write better changes. Use the hook to stop the ones that still get through.
+
+---
+
+**Next:** [The enforcement](install-secondpass.md) - when the commit must wait.
 
 ## License
 

@@ -11,12 +11,12 @@ A rule in the context window helps. A hook is harder to ignore.
 ## Add the skill first
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass-check
+npx skills add ebemartin/secondpass-skills@secondpass-check
 ```
 
 Then tell Claude:
 
-> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
+> Before you commit, run the secondpass-check skill. Read the diff, run the tests, and show me the command output. Do not change a test to make it pass.
 
 The skill gives Claude the procedure: read the diff, run the tests, check the failure list, report the evidence.
 
@@ -73,6 +73,10 @@ If the first run exits 0, the hook is not installed or the check is not seeing t
 - The hook checks the change, not the whole application. Runtime failures and environment problems are outside it.
 - The reviewer is a model. The deterministic rules catch the mechanical failures; the review covers the judgment calls.
 - The hook blocks the commit. It does not stop the agent from editing the test before the hook runs. The test diff check is what catches that.
+
+---
+
+**Next:** [The checklist](ai-agent-code-review-checklist.md) - the twelve checks the agent runs.
 
 ## License
 

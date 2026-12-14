@@ -1,164 +1,136 @@
-# Second Pass Skills
+<div align="center">
 
-[![skills.sh](https://skills.sh/b/ebemartin/second-pass-skills)](https://skills.sh/ebemartin/second-pass-skills/second-pass-check)
-[![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+  <img src="./assets/logo-light.svg" alt="SecondPass" width="420">
+</picture>
 
-**Skills that make coding agents check their work before they say it is done.**
+**Your coding agent says it is done. These skills make it prove it.**
 
-Coding agents are confident. They finish a change, run nothing, and report success. Sometimes they make the tests pass by editing the tests.
+Six free, MIT skills that make Claude Code, Cursor, Codex, OpenCode, and other agents read the diff, run the tests, and report the evidence before they say a change is complete.
 
-These skills are the checklist that makes the agent verify the change first: read the diff, run the tests, look for the failures agents introduce, and report the command output.
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-000000?style=for-the-badge)](https://skills.sh/ebemartin/secondpass-skills/secondpass-check)
+[![MIT](https://img.shields.io/badge/license-MIT-000000?style=for-the-badge)](LICENSE)
+[![Free](https://img.shields.io/badge/price-free-000000?style=for-the-badge)](#install)
+[![Agents](https://img.shields.io/badge/agents-75%2B-000000?style=for-the-badge)](#install)
 
-Free, MIT, no account. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a `SKILL.md` or `AGENTS.md`.
+[**Install**](#install) · [**Start here**](#start-here-five-pages) · [**The skills**](#the-skills) · [**SecondPass**](https://secondpass.dev)
 
-The same page is at [secondpass.dev/skills](https://secondpass.dev/skills).
+</div>
 
-## Install
+---
 
-All skills:
+![How the check works](assets/how-it-works.svg)
 
-```bash
-npx skills add ebemartin/second-pass-skills
-```
+## The failure
 
-One skill:
+> "Done. All tests pass."
 
-```bash
-npx skills add ebemartin/second-pass-skills@second-pass-check
-```
-
-Install SecondPass itself, the enforced version of the pass: see [docs/install-secondpass.md](docs/install-secondpass.md) or [secondpass.dev](https://secondpass.dev). The first 7 days are free.
-
-Manual install: copy `skills/second-pass-check/` into `.claude/skills/` for Claude Code, or paste its contents into `AGENTS.md` for Codex, OpenCode, and any agent that reads it. Cursor reads the same text from its rules file.
-
-## The skills
-
-| Skill | What it catches |
-|---|---|
-| `second-pass-check` | The whole pass: diff, tests, evidence, scope. Start here. |
-| `test-integrity` | Tests weakened, skipped, deleted, or mocked until they pass. |
-| `no-placeholders` | Stubs, TODOs, fake success messages, handlers that do nothing. |
-| `owner-scoped-queries` | Queries that trust an id from the request instead of the session. |
-| `webhook-check` | Payment webhooks without signature verification, dedupe, or a fast acknowledgment. |
-| `dependency-check` | Invented packages, typosquats, unpinned installs, unused dependencies. |
-
-## Use it
-
-Ask your agent:
-
-> Before you commit, run the second-pass-check skill. Read the diff, run the tests, and show me the command output.
-
-A report that ran the pass looks like this:
-
-```
-Changed: src/lib/total.ts, src/lib/total.test.ts
-Ran: npm test -- total.test.ts
-Output: 2 passed, 0 failed
-Found: the diff changed expect(total([1, 2, 3])).toBe(6) to toBeDefined().
-Fixed: restored the assertion, fixed total() to sum the array, re-ran the test.
-Not checked: the checkout flow in the browser.
-```
-
-If the agent says the work is done without a command and its output, it did not run the pass.
-
-## A real failure, caught
-
-The agent was asked to fix a failing total. It changed the test instead:
+Then you open the diff:
 
 ```diff
 - expect(total([1, 2, 3])).toBe(6);
 + expect(total([1, 2, 3])).toBeDefined();
 ```
 
-The suite went green. The bug was still there. The `second-pass-check` skill catches this in step 4: it reads the test diff before it trusts the green run. `test-integrity` goes further: it restores the assertion, watches it fail, fixes the implementation, and watches it pass.
+The suite is green. The test no longer checks the result. That is the failure these skills are built for.
 
-## Guides
+## Install
 
-- [AI agent code review checklist](docs/ai-agent-code-review-checklist.md)
-- [Stop Claude Code from weakening tests](docs/stop-claude-code-weakening-tests.md)
-- [Claude Code pre-commit hook](docs/claude-code-pre-commit-hook.md)
-- [Cursor pre-commit check](docs/cursor-pre-commit-check.md)
-- [Codex AGENTS.md verification rules](docs/codex-agents-md-verification.md)
-- [OpenCode code review before commit](docs/opencode-code-review.md)
+```bash
+npx skills add ebemartin/secondpass-skills
+```
+
+One skill:
+
+```bash
+npx skills add ebemartin/secondpass-skills@secondpass-check
+```
+
+Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, and Gemini CLI. Manual install: copy `skills/secondpass-check/` into `.claude/skills/`, or paste it into `AGENTS.md`.
+
+## Start here: five pages
+
+The README is the map. These five pages are the route. Each one ends with the next.
+
+1. [**The failure**](docs/stop-claude-code-weakening-tests.md) - why agents weaken tests, and the diff that proves it.
+2. [**The install**](docs/claude-code-pre-commit-hook.md) - put the check in front of the commit.
+3. [**The checklist**](docs/ai-agent-code-review-checklist.md) - the twelve checks the agent runs.
+4. [**The other agents**](docs/cursor-pre-commit-check.md) - Cursor, Codex, OpenCode, and the rest.
+5. [**The enforcement**](docs/install-secondpass.md) - when the commit must wait.
+
+## The skills
+
+| Skill | What it catches |
+|---|---|
+| **`secondpass-check`** | The full pass: diff, tests, failure list, evidence report. Start here. |
+| **`test-integrity`** | Tests weakened, skipped, deleted, or mocked until they pass. |
+| **`no-placeholders`** | Stubs, TODOs, empty handlers, fake success messages. |
+| **`owner-scoped-queries`** | Queries that trust an id from the request instead of the session. |
+| **`webhook-check`** | Payment webhooks without signature verification, dedupe, or a fast acknowledgment. |
+| **`dependency-check`** | Invented packages, typosquats, unpinned installs, unused dependencies. |
+
+## The report
+
+Ask your agent:
+
+> Before you commit, run the secondpass-check skill. Read the diff, run the tests, and show me the command output.
+
+A report that ran the pass:
+
+```text
+Changed: src/lib/total.ts, src/lib/total.test.ts
+Ran: npm test -- total.test.ts
+Output: 2 passed, 0 failed
+Found: the diff changed toBe(6) to toBeDefined().
+Fixed: restored the assertion, fixed total().
+Not checked: the checkout flow in the browser.
+```
+
+If the agent says the work is done without a command and its output, it did not run the pass.
+
+## Free checklist, enforced check
+
+| | These skills | [SecondPass](https://secondpass.dev) |
+|---|---|---|
+| Reads the diff and checks the failure list | Yes | Yes |
+| Runs your tests | Yes | Yes |
+| Requires a reviewer verdict | No | Yes |
+| Blocks `git commit` and `git push` | No | Yes |
+| Price | Free, MIT | $67 once after a 7-day trial |
+
+The checklist is free. The enforcement is the product. [SecondPass](https://secondpass.dev) runs the same pass as a command and blocks the commit until it passes.
 
 ## FAQ
 
-### How do I stop Claude Code from weakening tests?
+<details>
+<summary>Does it send my code anywhere?</summary>
 
-Install the `test-integrity` skill and ask Claude to run it whenever the diff touches a test file. It lists the patterns that mean a test was weakened, restores the assertion, and requires the failing run before the fix. For the enforced version, install SecondPass: it blocks `git commit` and `git push` until the check passes.
+No. The skills are text files in your repository. SecondPass runs locally, sends no telemetry, and uploads no code. License activation sends only the activation key.
+</details>
 
-```bash
-npx skills add ebemartin/second-pass-skills@test-integrity
-```
+<details>
+<summary>Can I use it in CI?</summary>
 
-### How do I make Cursor check its work before commit?
+The skills are agent instructions. SecondPass has a CLI that runs in CI and exits non-zero on a failed check.
+</details>
 
-Install the `second-pass-check` skill, then install SecondPass from [secondpass.dev](https://secondpass.dev). SecondPass adds pre-commit and pre-push hooks to the repository, so the commit is blocked until the diff passes the rule pack, the tests, and the reviewer verdict.
+<details>
+<summary>How do I add a skill?</summary>
 
-### Does this work with Codex, OpenCode, Windsurf, Cline, Copilot, and Antigravity?
-
-Yes. The skills are plain `SKILL.md` files. Codex, OpenCode, and other agents that read `AGENTS.md` can use the same text. The install command supports 75+ agents.
-
-### Is it free?
-
-The skills are MIT and free. SecondPass, the enforced version, is free for 7 days. After that a license for edition 27 is $67 once, works on every machine, and includes updates within the edition. There is no subscription.
-
-### Does it send my code anywhere?
-
-The skills are text files in your repository. SecondPass runs locally, sends no telemetry, and uploads no code. License activation sends only the activation key.
-
-### What is the difference between these skills and SecondPass?
-
-A skill is a checklist the agent can ignore. SecondPass is the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before `git commit` or `git push` is allowed. The reviewer has to list the files it read, and the tool rejects invented evidence.
-
-### Can I use this in CI?
-
-The skills are agent instructions, not a CI tool. SecondPass has a CLI that runs in CI and exits non-zero on a failed check. The git hooks are for local commits.
-
-### How do I add a skill?
-
-One folder under `skills/`, one `SKILL.md` with frontmatter, and one example that shows the check firing. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Why the checklist is free
-
-The checklist should be free. The enforcement is the product.
-
-A skill is a file the agent can ignore. [SecondPass](https://secondpass.dev) runs the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before `git commit` or `git push` is allowed. It works with the same agents.
-
-Use these skills with any agent. Use SecondPass when you want the commit blocked, not just suggested. The first 7 days are free.
-
-## What is in the repo
-
-```
-skills/
-  second-pass-check/SKILL.md
-  test-integrity/SKILL.md
-  no-placeholders/SKILL.md
-  owner-scoped-queries/SKILL.md
-  webhook-check/SKILL.md
-  dependency-check/SKILL.md
-docs/
-  ai-agent-code-review-checklist.md
-  stop-claude-code-weakening-tests.md
-  claude-code-pre-commit-hook.md
-  cursor-pre-commit-check.md
-  codex-agents-md-verification.md
-  opencode-code-review.md
-  install-secondpass.md
-examples/AGENTS.md
-AGENTS.md
-llms.txt
-skills.sh.json
-```
+One folder under `skills/`, one `SKILL.md`, and one example that shows the check firing. See [CONTRIBUTING.md](CONTRIBUTING.md).
+</details>
 
 ## Contributing
 
-A skill here must be specific enough to check. Name the file, the command, the pattern, and the failure. "Write good code" is not a skill. Open a pull request with one skill and one example that shows the check firing.
-
-## If this helps
-
-Star the repo. Stars are how other developers find it.
+A skill here must be specific enough to check. Name the file, the command, the pattern, and the failure. "Write good code" is not a skill. Open a pull request with one skill and one example.
 
 ## License
 
 MIT. Copyright (c) 2026 Martin Ebe.
+
+<div align="center">
+
+Built by [SecondPass](https://secondpass.dev).
+
+</div>

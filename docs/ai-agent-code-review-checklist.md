@@ -115,13 +115,17 @@ A happy-path test does not prove isolation.
 
 ## Automate it
 
-The [second-pass skill](../skills/second-pass-check/SKILL.md) turns this checklist into an agent instruction. Install it:
+The [secondpass-check skill](../skills/secondpass-check/SKILL.md) turns this checklist into an agent instruction. Install it:
 
 ```bash
-npx skills add ebemartin/second-pass-skills@second-pass-check
+npx skills add ebemartin/secondpass-skills@secondpass-check
 ```
 
 The enforced version is [SecondPass](https://secondpass.dev): more than 200 rules on the diff, the project's tests, and a required reviewer verdict before `git commit` or `git push` is allowed. The first 7 days are free.
+
+---
+
+**Next:** [The other agents](cursor-pre-commit-check.md) - Cursor, Codex, OpenCode, and the rest.
 
 ## License
 

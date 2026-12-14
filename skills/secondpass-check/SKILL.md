@@ -1,9 +1,9 @@
 ---
-name: second-pass-check
+name: secondpass-check
 description: Runs a verification pass over a change before the agent reports it as done. Use before git commit or git push, when the user asks whether a change works, or before saying the work is complete.
 ---
 
-# Second pass
+# SecondPass check
 
 A change is not done because you wrote it. It is done when you have read the diff, run the tests, and reported the command output.
 

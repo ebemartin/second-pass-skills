@@ -1,6 +1,6 @@
 # Agent instructions for this repository
 
-Before you report a change as complete, run the `second-pass-check` skill in `skills/second-pass-check/SKILL.md`.
+Before you report a change as complete, run the `secondpass-check` skill in `skills/secondpass-check/SKILL.md`.
 
 At minimum:
 
