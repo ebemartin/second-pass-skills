@@ -12,7 +12,7 @@ Six free, MIT skills for Claude Code, Cursor, Codex, OpenCode, and other agents.
 [![Free](https://img.shields.io/badge/price-free-000000?style=for-the-badge)](#install)
 [![Agents](https://img.shields.io/badge/agents-75%2B-000000?style=for-the-badge)](#install)
 
-[**Install**](#install) · [**The skills**](#the-six-skills) · [**Docs**](#read-the-docs) · [**SecondPass**](https://secondpass.dev)
+[**Install**](#install) &middot; [**The skills**](#the-six-skills) &middot; [**Docs**](#read-the-docs) &middot; [**SecondPass**](https://secondpass.dev)
 
 </div>
 
