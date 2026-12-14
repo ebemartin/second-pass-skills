@@ -1,8 +1,8 @@
 # SecondPass Skills
 
-> Free, MIT-licensed agent skills that make coding agents verify their work before reporting it as done. Installable with `npx skills add ebemartin/secondpass-skills`. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a SKILL.md or AGENTS.md.
+> Six free, MIT-licensed checklists that tell coding agents to read the diff, run the tests, and report the evidence before they say a change is done. Installable with `npx skills add ebemartin/secondpass-skills`. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads a SKILL.md or AGENTS.md.
 
-SecondPass Skills is a set of six plain-text checklists for coding agents. The core skill, `secondpass-check`, makes the agent read the diff, run the tests, check the common agent failures, and report the command output before it says the work is complete. The other skills go deeper on one failure each.
+SecondPass Skills is a set of six free, MIT-licensed checklists for coding agents. The core skill, `secondpass-check`, tells the agent to read the diff, run the tests, check the common agent failures, and report the command output before it says the work is complete. The other skills go deeper on one failure each.
 
 The skills are free and MIT. The enforced version is SecondPass, a local CLI that runs the same pass as a command: more than 200 rules on the diff, the project's tests, and a required reviewer verdict before git commit or git push is allowed. First 7 days free, then $67 once for edition 27.
 
