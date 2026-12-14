@@ -101,20 +101,98 @@ The checklist is free. The enforcement is the product. [SecondPass](https://seco
 
 ## FAQ
 
+### Using it
+
 <details>
-<summary>Does it send my code anywhere?</summary>
+<summary><strong>What is a skill?</strong></summary>
+
+A `SKILL.md` file your agent reads before a task. It gives the agent a procedure: what to check, what to run, what to report. These six skills are checklists, not a service or a plugin.
+</details>
+
+<details>
+<summary><strong>Which agents does it work with?</strong></summary>
+
+Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and any agent that reads `SKILL.md` or `AGENTS.md`. The `npx skills add` installer supports 75+ agents.
+</details>
+
+<details>
+<summary><strong>Do I have to ask the agent to run it?</strong></summary>
+
+The skill is text in the agent's context. The agent runs it when the task matches, or when you ask. The enforced version adds hooks that run the check automatically before `git commit`.
+</details>
+
+<details>
+<summary><strong>Does it replace my tests, linter, or CI?</strong></summary>
+
+No. It tells the agent to run your tests and read the diff. Your tests, linter, and CI still do their jobs.
+</details>
+
+<details>
+<summary><strong>Does it modify my code?</strong></summary>
+
+The skills do not edit files. The agent makes the changes; the check reports what is wrong. SecondPass's check does not rewrite code.
+</details>
+
+<details>
+<summary><strong>How do I uninstall it?</strong></summary>
+
+Run `npx skills remove secondpass-check`, or delete the skill folder. The free skills leave no service or background process.
+</details>
+
+### The product
+
+<details>
+<summary><strong>Is it really free?</strong></summary>
+
+Yes. MIT, no account, no trial clock, no telemetry. The paid product is separate.
+</details>
+
+<details>
+<summary><strong>Do I need SecondPass to use the skills?</strong></summary>
+
+No. The six skills are standalone. SecondPass is the enforced version: it runs the same pass as a command, requires a reviewer verdict, and blocks the commit.
+</details>
+
+<details>
+<summary><strong>What does SecondPass cost, and what happens after the trial?</strong></summary>
+
+The first 7 days are free. After that, a license for edition 27 is $67 once, works on every machine, and includes updates within the edition. No subscription. The free skills keep working regardless.
+</details>
+
+<details>
+<summary><strong>Does it send my code anywhere?</strong></summary>
 
 No. The skills are text files in your repository. SecondPass runs locally, sends no telemetry, and uploads no code. License activation sends only the activation key.
 </details>
 
 <details>
-<summary>Can I use it in CI?</summary>
+<summary><strong>Does it work offline?</strong></summary>
 
-The skills are agent instructions. SecondPass has a CLI that runs in CI and exits non-zero on a failed check.
+The skills are local text and work offline. SecondPass needs a connection to start the trial and activate; after the permanent key is issued, it verifies locally and runs offline.
+</details>
+
+### Compatibility
+
+<details>
+<summary><strong>Does it work with Python, Go, or a monorepo?</strong></summary>
+
+The checks are language-agnostic: they read `git diff` and run the project's own test command. The examples are JS/TS, but the procedure applies to any stack. Monorepos work; run the check from the package you changed or from the repo root.
 </details>
 
 <details>
-<summary>How do I add a skill?</summary>
+<summary><strong>How is this different from my agent's built-in review or a PR bot?</strong></summary>
+
+The agent's review is the same model grading its own work; a PR bot runs after the code has left the machine. These skills run inside the agent before the commit, and SecondPass adds an independent reviewer verdict and a git hook that blocks the commit.
+</details>
+
+<details>
+<summary><strong>What if it misses a bad change?</strong></summary>
+
+Open an issue with the diff. The checklist grows from real misses. No static check catches everything; the report's "Not checked" line is there to keep the claim honest.
+</details>
+
+<details>
+<summary><strong>How do I add a skill?</strong></summary>
 
 One folder under `skills/`, one `SKILL.md`, and one example that shows the check firing. See [CONTRIBUTING.md](CONTRIBUTING.md).
 </details>
