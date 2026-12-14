@@ -101,8 +101,6 @@ The checklist is free. The enforcement is the product. [SecondPass](https://seco
 
 ## FAQ
 
-### Using it
-
 <details>
 <summary><strong>What is a skill?</strong></summary>
 
@@ -139,8 +137,6 @@ The skills do not edit files. The agent makes the changes; the check reports wha
 Run `npx skills remove secondpass-check`, or delete the skill folder. The free skills leave no service or background process.
 </details>
 
-### The product
-
 <details>
 <summary><strong>Is it really free?</strong></summary>
 
@@ -170,8 +166,6 @@ No. The skills are text files in your repository. SecondPass runs locally, sends
 
 The skills are local text and work offline. SecondPass needs a connection to start the trial and activate; after the permanent key is issued, it verifies locally and runs offline.
 </details>
-
-### Compatibility
 
 <details>
 <summary><strong>Does it work with Python, Go, or a monorepo?</strong></summary>
