@@ -47,6 +47,23 @@ npx skills add ebemartin/secondpass-skills@secondpass-check
 
 The installer supports Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Copilot, Antigravity, Gemini CLI, and other agents that read `SKILL.md` or `AGENTS.md`. To install by hand, copy `skills/secondpass-check/` into `.claude/skills/`, or paste it into `AGENTS.md`.
 
+## Use it inside your agent
+
+Claude Code plugin:
+
+```text
+/plugin marketplace add ebemartin/secondpass-claude
+/plugin install secondpass@secondpass-claude
+```
+
+MCP server:
+
+```bash
+claude mcp add secondpass -- npx -y github:ebemartin/secondpass-mcp
+```
+
+Both are free integrations. They run the SecondPass CLI when it is installed; without it, they give the agent the checklist and the install path.
+
 ## The six skills
 
 | Skill | What it checks |
