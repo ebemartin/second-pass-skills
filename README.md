@@ -1,9 +1,7 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
-  <img src="./assets/logo-light.svg" alt="SecondPass" width="420">
-</picture>
+<img src="./assets/logo-light.svg#gh-light-mode-only" alt="SecondPass" width="420">
+<img src="./assets/logo-dark.svg#gh-dark-mode-only" alt="SecondPass" width="420">
 
 **Your coding agent says it is done. These skills make it prove it.**
 
@@ -129,8 +127,4 @@ A skill here must be specific enough to check. Name the file, the command, the p
 
 MIT. Copyright (c) 2026 Martin Ebe.
 
-<div align="center">
-
 Built by [SecondPass](https://secondpass.dev).
-
-</div>
