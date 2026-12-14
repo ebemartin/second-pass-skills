@@ -3,9 +3,9 @@
 <img src="./assets/logo-light.svg#gh-light-mode-only" alt="SecondPass" width="420">
 <img src="./assets/logo-dark.svg#gh-dark-mode-only" alt="SecondPass" width="420">
 
-**Your coding agent says it is done. These skills make it prove it.**
+**Your coding agent says "done." Make it show the tests.**
 
-Six free, MIT skills that make Claude Code, Cursor, Codex, OpenCode, and other agents read the diff, run the tests, and report the evidence before they say a change is complete.
+Six free, MIT skills. Each one is a checklist the agent reads before it commits: read the diff, run the tests, check whether the tests were weakened, and report the exact command output. Works with Claude Code, Cursor, Codex, OpenCode, and any agent that reads a `SKILL.md`.
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-000000?style=for-the-badge)](https://skills.sh/ebemartin/secondpass-skills/secondpass-check)
 [![MIT](https://img.shields.io/badge/license-MIT-000000?style=for-the-badge)](LICENSE)

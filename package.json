@@ -1,7 +1,7 @@
 {
   "name": "secondpass-skills",
   "version": "1.0.0",
-  "description": "Free agent skills that make coding agents verify their work before they say it is done. Works with Claude Code, Cursor, Codex, OpenCode, and more.",
+  "description": "Six free, MIT checklists that tell coding agents to read the diff, run the tests, and report the evidence before they say a change is done. Works with Claude Code, Cursor, Codex, OpenCode, and more.",
   "license": "MIT",
   "author": "Martin Ebe",
   "homepage": "https://github.com/ebemartin/secondpass-skills",
